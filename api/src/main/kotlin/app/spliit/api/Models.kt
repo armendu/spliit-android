@@ -84,6 +84,8 @@ public sealed interface RecurrenceRule {
     public data object Daily : RecurrenceRule
     public data object Weekly : RecurrenceRule
     public data object Monthly : RecurrenceRule
+    // Servers newer than Spliit 1.30.0 only; older ones reject it.
+    public data object Yearly : RecurrenceRule
 
     public data class Unknown(public val raw: String) : RecurrenceRule
 
@@ -95,6 +97,7 @@ public sealed interface RecurrenceRule {
             "DAILY" -> Daily
             "WEEKLY" -> Weekly
             "MONTHLY" -> Monthly
+            "YEARLY" -> Yearly
             else -> Unknown(raw)
         }
     }
@@ -112,6 +115,7 @@ internal object RecurrenceRuleSerializer : KSerializer<RecurrenceRule> {
                 RecurrenceRule.Daily -> "DAILY"
                 RecurrenceRule.Weekly -> "WEEKLY"
                 RecurrenceRule.Monthly -> "MONTHLY"
+                RecurrenceRule.Yearly -> "YEARLY"
                 is RecurrenceRule.Unknown -> value.raw
             },
         )
@@ -244,18 +248,19 @@ public data class ExpenseDetails(
 }
 
 // Only total is meaningful: paid and paidFor come from suggested payments, not expenses.
+// Long, like every sum the server sends: a group's balance can outgrow an Int.
 @Serializable
 public data class Balance(
-    public val paid: Int,
-    public val paidFor: Int,
-    public val total: Int,
+    public val paid: Long,
+    public val paidFor: Long,
+    public val total: Long,
 )
 
 @Serializable
 public data class Reimbursement(
     public val from: String,
     public val to: String,
-    public val amount: Int,
+    public val amount: Long,
 )
 
 @Serializable(with = ActivityTypeSerializer::class)

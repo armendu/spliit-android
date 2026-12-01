@@ -13,12 +13,11 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -32,6 +31,7 @@ import app.spliit.android.ui.design.SheetShape
 import app.spliit.android.ui.design.LoadFailure
 import app.spliit.android.ui.design.SheetHeader
 import app.spliit.android.ui.design.DiscardChangesDialog
+import app.spliit.android.ui.design.rememberSheetState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,10 +44,10 @@ fun ExpenseEditSheet(
     onDone: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
+    val sheetState = rememberSheetState(skipPartiallyExpanded = false)
     val scope = rememberCoroutineScope()
-    var isSheetVisible by remember { mutableStateOf(true) }
-    var showDiscardDialog by remember { mutableStateOf(false) }
+    var isSheetVisible by rememberSaveable { mutableStateOf(true) }
+    var showDiscardDialog by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(expenseId) { viewModel.reopen() }
 
@@ -160,6 +160,7 @@ fun ExpenseEditSheet(
             Unit
         }
         DiscardChangesDialog(
+            subject = "this expense",
             dialogTestTag = TestTags.EXPENSE_FORM_DISCARD_DIALOG,
             confirmTestTag = TestTags.EXPENSE_FORM_DISCARD_CONFIRM,
             onDismiss = keepEditing,
