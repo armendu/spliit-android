@@ -1,0 +1,11 @@
+Pay in another currency: the app fills in that day's exchange rate.
+
+Refunds can be entered as negative amounts.
+
+Search finds expenses by their notes and loads every match.
+
+Expenses that repeat yearly are shown and kept on servers that support them.
+
+Settings links to this app's source, credits its libraries and names the Spliit release it was tested with.
+
+Fixes for pasted amounts and dates, lost edits, and expenses showing a day early west of UTC.
