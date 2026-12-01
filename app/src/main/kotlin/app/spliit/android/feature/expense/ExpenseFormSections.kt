@@ -470,7 +470,7 @@ internal fun SwitchRow(
 }
 
 @Composable
-internal fun RecurrenceRow(rule: String, onSelect: (String) -> Unit) {
+internal fun RecurrenceRow(rule: String, offersYearly: Boolean, onSelect: (String) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val known = linkedMapOf(
         ExpenseFormDraft.NO_RECURRENCE to "Doesn't repeat",
@@ -478,6 +478,7 @@ internal fun RecurrenceRow(rule: String, onSelect: (String) -> Unit) {
         "WEEKLY" to "Every week",
         "MONTHLY" to "Every month",
     )
+    if (offersYearly || rule == "YEARLY") known["YEARLY"] = "Every year"
     Box {
         SelectField(
             label = "Repeats",

@@ -79,6 +79,8 @@ data class ExpenseFormUiState(
     val isFinished: Boolean = false,
     val rateLookup: RateLookup = RateLookup.Idle,
     val rateIsCustom: Boolean = false,
+    // Servers don't report their version; one that sent a yearly expense has shown it takes them.
+    val offersYearly: Boolean = false,
 ) {
     val isEditing: Boolean get() = mode is ExpenseFormMode.Edit
 
@@ -193,6 +195,7 @@ class ExpenseFormViewModel(
                     draft = draft,
                     isDirty = false,
                     rateIsCustom = draft.conversionRequired,
+                    offersYearly = draft.recurrenceRule == "YEARLY",
                 )
             }
         } catch (e: CancellationException) {
@@ -545,6 +548,7 @@ internal fun nameOf(rule: RecurrenceRule?): String = when (rule) {
     RecurrenceRule.Daily -> "DAILY"
     RecurrenceRule.Weekly -> "WEEKLY"
     RecurrenceRule.Monthly -> "MONTHLY"
+    RecurrenceRule.Yearly -> "YEARLY"
     is RecurrenceRule.Unknown -> rule.raw
 }
 
@@ -553,5 +557,6 @@ internal fun recurrenceRuleOf(name: String): RecurrenceRule = when (name) {
     "DAILY" -> RecurrenceRule.Daily
     "WEEKLY" -> RecurrenceRule.Weekly
     "MONTHLY" -> RecurrenceRule.Monthly
+    "YEARLY" -> RecurrenceRule.Yearly
     else -> RecurrenceRule.Unknown(name)
 }

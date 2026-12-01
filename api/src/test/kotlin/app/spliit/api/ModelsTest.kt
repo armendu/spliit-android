@@ -251,11 +251,11 @@ class ModelsTest {
 
     @Test
     fun `an unrecognised recurrence rule decodes as unknown and leaves the other expenses intact`() {
-        val listed = decodeBody(ExpensesListResponse.serializer(), expensesWithRules("NONE", "YEARLY", "MONTHLY"))
+        val listed = decodeBody(ExpensesListResponse.serializer(), expensesWithRules("NONE", "FORTNIGHTLY", "MONTHLY"))
 
         assertEquals(3, listed.expenses.size)
         val unknown = listed.expenses.single { it.title == "Expense 1" }
-        assertEquals(RecurrenceRule.Unknown("YEARLY"), unknown.recurrenceRule)
+        assertEquals(RecurrenceRule.Unknown("FORTNIGHTLY"), unknown.recurrenceRule)
         assertFalse(unknown.recurrenceRule!!.isRecognised)
 
         assertEquals(RecurrenceRule.None, listed.expenses.single { it.title == "Expense 0" }.recurrenceRule)
@@ -265,11 +265,11 @@ class ModelsTest {
 
     @Test
     fun `an unknown recurrence rule is sent back under the server's own name`() {
-        val rule: RecurrenceRule = RecurrenceRule.Unknown("YEARLY")
+        val rule: RecurrenceRule = RecurrenceRule.Unknown("FORTNIGHTLY")
 
         val encoded = SuperJson.encodeEnvelope(RecurrenceRule.serializer(), rule)
 
-        assertTrue(encoded.contains("\"YEARLY\""), encoded)
+        assertTrue(encoded.contains("\"FORTNIGHTLY\""), encoded)
     }
 
     @Test

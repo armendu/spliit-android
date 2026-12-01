@@ -636,4 +636,33 @@ class ExpenseFormViewModelTest {
         assertEquals("0.895", state.draft!!.conversionRateText)
         assertEquals(0, rates.requestCount)
     }
+
+    @Test
+    fun `yearly stays on offer for an expense that repeats yearly, after picking something else`() = runBlocking {
+        router("groups.expenses.get" to EXPENSE_JSON.replace("\"MONTHLY\"", "\"YEARLY\""))
+        val viewModel = viewModel(ExpenseFormMode.Edit("e1"), store())
+
+        viewModel.refresh()
+        viewModel.setRecurrenceRule("MONTHLY")
+
+        assertTrue(viewModel.state.value.offersYearly)
+    }
+
+    @Test
+    fun `yearly isn't offered by a server that hasn't shown it takes it`() = runBlocking {
+        router()
+        val viewModel = viewModel(ExpenseFormMode.Edit("e1"), store())
+
+        viewModel.refresh()
+
+        assertFalse(viewModel.state.value.offersYearly)
+    }
+
+    @Test
+    fun `every recurrence the form names maps to the rule it sends and back`() {
+        for (name in listOf(ExpenseFormDraft.NO_RECURRENCE, "DAILY", "WEEKLY", "MONTHLY", "YEARLY", "FORTNIGHTLY")) {
+            assertEquals(name, nameOf(recurrenceRuleOf(name)))
+        }
+        assertEquals(app.spliit.api.RecurrenceRule.Yearly, recurrenceRuleOf("YEARLY"))
+    }
 }
