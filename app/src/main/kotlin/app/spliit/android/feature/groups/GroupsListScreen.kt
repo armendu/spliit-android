@@ -38,7 +38,6 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -73,6 +72,7 @@ import androidx.compose.runtime.setValue
 import app.spliit.android.ui.design.outlinedCard
 import app.spliit.android.ui.design.LoadFailure
 import app.spliit.android.ui.design.SkeletonBlock
+import app.spliit.android.ui.design.rememberSheetState
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -89,8 +89,8 @@ fun GroupsListScreen(
     var isAddMenuOpen by remember { mutableStateOf(false) }
     var isAddSheetOpen by rememberSaveable { mutableStateOf(false) }
     var isCreateSheetOpen by rememberSaveable { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState()
-    val createSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberSheetState()
+    val createSheetState = rememberSheetState(skipPartiallyExpanded = true)
 
     val openCreateSheet = {
         createGroupViewModel.resetForCreate(AppSettingsHolder.defaultInstanceBaseUrl)

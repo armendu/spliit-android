@@ -7,7 +7,7 @@
 [versions]
 # Toolchain. See CLAUDE.md for what constrains what: AGP 9.5 wants Gradle >= 9.6 and JDK >= 17,
 # and caps compileSdk at API 37.
-agp = "9.5.0"
+agp = "9.5.2"
 kotlin = "2.4.21"
 
 # Android platform. minSdk 26 is what gives us java.time without desugaring, which is the
@@ -28,7 +28,7 @@ appVersionCode = "4"
 
 # :api, the tRPC transport. OkHttp stands in for URLSession, kotlinx-serialization for Codable.
 okhttp = "5.5.1"
-kotlinxSerialization = "1.12.0"
+kotlinxSerialization = "1.13.0"
 kotlinxCoroutines = "1.11.0"
 
 # Tests. JUnit 6 on the JUnit Platform, run by Gradle's useJUnitPlatform().
@@ -40,10 +40,10 @@ androidxTestJunit = "1.3.0"
 androidxTestRunner = "1.7.0"
 
 # :app, Compose and the AndroidX pieces around it.
-composeBom = "2026.09.00"
+composeBom = "2026.11.01"
 activityCompose = "1.13.0"
 navigationCompose = "2.10.2"
-lifecycle = "2.11.0"
+lifecycle = "2.11.1"
 datastore = "1.3.0"
 coreKtx = "1.19.1"
 

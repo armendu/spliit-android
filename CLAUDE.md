@@ -108,8 +108,8 @@ resolver in `settings.gradle.kts`, whose `plugins {}` block runs before the cata
 
 | | Version | Why it is pinned there |
 |---|---|---|
-| Gradle | 9.8.2 | AGP 9.5 requires ≥ 9.6.0 |
-| AGP | 9.5.0 | max API level 37 |
+| Gradle | 9.9.2 | AGP 9.5 requires ≥ 9.6.0 |
+| AGP | 9.5.2 | max API level 37 |
 | Kotlin | 2.4.21 | the Compose compiler plugin is versioned with it |
 | JDK | 21 | the toolchain every module compiles against; AGP needs ≥ 17 |
 | compileSdk / targetSdk | 37 (minor 2) | see below |

@@ -24,7 +24,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -52,6 +51,7 @@ import java.time.format.FormatStyle
 import app.spliit.android.ui.design.SheetShape
 import app.spliit.android.ui.design.LoadFailure
 import app.spliit.android.ui.design.LoadMoreFooter
+import app.spliit.android.ui.design.rememberSheetState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,7 +62,7 @@ internal fun ActivityLogSheet(
     onOpenExpense: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberSheetState(skipPartiallyExpanded = true)
     val participants = (state.group as? LoadState.Loaded)?.value?.participants.orEmpty()
 
     ModalBottomSheet(

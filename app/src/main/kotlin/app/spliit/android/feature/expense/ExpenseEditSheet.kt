@@ -13,7 +13,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,6 +31,7 @@ import app.spliit.android.ui.design.SheetShape
 import app.spliit.android.ui.design.LoadFailure
 import app.spliit.android.ui.design.SheetHeader
 import app.spliit.android.ui.design.DiscardChangesDialog
+import app.spliit.android.ui.design.rememberSheetState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,7 +44,7 @@ fun ExpenseEditSheet(
     onDone: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
+    val sheetState = rememberSheetState(skipPartiallyExpanded = false)
     val scope = rememberCoroutineScope()
     var isSheetVisible by rememberSaveable { mutableStateOf(true) }
     var showDiscardDialog by rememberSaveable { mutableStateOf(false) }
