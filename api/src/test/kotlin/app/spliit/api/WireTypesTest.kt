@@ -20,13 +20,14 @@ class WireTypesTest {
             RecurrenceRule.Daily to "DAILY",
             RecurrenceRule.Weekly to "WEEKLY",
             RecurrenceRule.Monthly to "MONTHLY",
-            RecurrenceRule.Unknown("YEARLY") to "YEARLY",
+            RecurrenceRule.Yearly to "YEARLY",
+            RecurrenceRule.Unknown("FORTNIGHTLY") to "FORTNIGHTLY",
         )
         for ((rule, wire) in rules) {
             assertEquals("\"$wire\"", json.encodeToString(RecurrenceRule.serializer(), rule))
             assertEquals(rule, json.decodeFromString(RecurrenceRule.serializer(), "\"$wire\""))
         }
-        assertFalse(RecurrenceRule.Unknown("YEARLY").isRecognised)
+        assertFalse(RecurrenceRule.Unknown("FORTNIGHTLY").isRecognised)
         assertTrue(RecurrenceRule.Monthly.isRecognised)
     }
 

@@ -16,7 +16,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,7 +42,7 @@ fun CurrencyPickerSheet(
     promotedSuffix: String = "",
     onUseCustomSymbol: (() -> Unit)? = null,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberSheetState(skipPartiallyExpanded = true)
     var query by remember { mutableStateOf("") }
     val all = remember { Currencies.all() }
     val promoted = promotedCode?.let { Currencies.named(it) }

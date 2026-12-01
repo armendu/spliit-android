@@ -2,8 +2,6 @@ package app.spliit.android.feature.settings
 
 import android.content.Context
 import android.content.Intent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,7 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -43,9 +40,11 @@ import app.spliit.android.R
 import app.spliit.android.ui.TestTags
 import app.spliit.core.ThemeMode
 import app.spliit.android.ui.design.FieldShape
-import app.spliit.android.ui.design.CardShape
+import app.spliit.android.ui.design.CardDivider
 import app.spliit.android.ui.design.FormSectionHeader
 import app.spliit.android.ui.design.FieldError
+import app.spliit.android.ui.design.outlinedCard
+import app.spliit.android.ui.design.Footnote
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -88,35 +87,43 @@ fun SettingsScreen(
                 onSave = viewModel::saveInstanceAddress,
                 onReset = viewModel::resetInstanceAddress,
             )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = "Where a group you create lives, and what a link naming no server is " +
-                    "looked up against. A pasted link that names its own server always wins, " +
-                    "and a group already on your list stays on the server it was made on.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Footnote(
+                "Where a group you create lives, and what a link naming no server is looked up " +
+                    "against. A pasted link that names its own server always wins, and a group " +
+                    "already on your list stays on the server it was made on.",
             )
 
             FormSectionHeader("About")
             AboutCard(
                 onVisit = { openUrl(context, "https://spliit.app/?ref=android-app") },
-                onGitHub = { openUrl(context, "https://github.com/spliit-app") },
+                onSpliitGitHub = { openUrl(context, "https://github.com/spliit-app/spliit") },
+                onAppGitHub = { openUrl(context, "https://github.com/armendu/spliit-android") },
             )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = "Spliit is an open source project by Sebastien Castiel, with help from " +
-                    "many contributors.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Footnote(
+                "Spliit is an open source project by Sebastien Castiel, with help from many " +
+                    "contributors. This Android app is a separate open source project by " +
+                    "Armend Ukëhaxhaj, ported from Spliit for iOS and released under the MIT licence.",
             )
 
             FormSectionHeader("Feedback")
             FeedbackCard(
-                onReport = { openUrl(context, "https://github.com/spliit-app") },
+                onReport = { openUrl(context, "https://github.com/armendu/spliit-android/issues") },
             )
 
             FormSectionHeader("Version")
-            VersionCard(name = viewModel.versionName, code = viewModel.versionCode)
+            VersionCard(
+                name = viewModel.versionName,
+                code = viewModel.versionCode,
+                testedSpliit = viewModel.testedSpliitVersion,
+            )
+            Footnote(
+                "Spliit servers don't say which release they run, so this is the one the app was " +
+                    "tested against, not necessarily the one your server is on.",
+            )
+
+            FormSectionHeader("Open source libraries")
+            LibrariesCard(onOpen = { openUrl(context, it) })
+            Footnote("Each is used under the Apache License 2.0.")
 
             Spacer(Modifier.height(24.dp))
         }
@@ -128,8 +135,7 @@ private fun AppearanceCard(themeMode: ThemeMode, onSelect: (ThemeMode) -> Unit) 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest, CardShape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape)
+            .outlinedCard()
             .selectableGroup(),
     ) {
         ThemeOption("Follow system", ThemeMode.FOLLOW_SYSTEM, themeMode, onSelect)
@@ -170,8 +176,7 @@ private fun InstanceCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest, CardShape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape)
+            .outlinedCard()
             .padding(16.dp),
     ) {
         OutlinedTextField(
@@ -210,16 +215,17 @@ private fun InstanceCard(
 }
 
 @Composable
-private fun AboutCard(onVisit: () -> Unit, onGitHub: () -> Unit) {
+private fun AboutCard(onVisit: () -> Unit, onSpliitGitHub: () -> Unit, onAppGitHub: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest, CardShape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape),
+            .outlinedCard(),
     ) {
         LinkRow("Visit spliit.app", onVisit, TestTags.SETTINGS_ABOUT_VISIT_LINK)
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        LinkRow("View on GitHub", onGitHub, TestTags.SETTINGS_ABOUT_GITHUB_LINK)
+        CardDivider()
+        LinkRow("Spliit on GitHub", onSpliitGitHub, TestTags.SETTINGS_ABOUT_GITHUB_LINK)
+        CardDivider()
+        LinkRow("This app on GitHub", onAppGitHub, TestTags.SETTINGS_ABOUT_APP_GITHUB_LINK)
     }
 }
 
@@ -228,30 +234,68 @@ private fun FeedbackCard(onReport: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest, CardShape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape),
+            .outlinedCard(),
     ) {
         LinkRow("Report a problem", onReport, TestTags.SETTINGS_FEEDBACK_REPORT_LINK)
     }
 }
 
 @Composable
-private fun VersionCard(name: String, code: Int) {
+private fun VersionCard(name: String, code: Int, testedSpliit: String) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .outlinedCard(),
+    ) {
+        ValueRow("Version", "$name ($code)", TestTags.SETTINGS_VERSION_VALUE)
+        CardDivider()
+        ValueRow("Tested with Spliit", testedSpliit, TestTags.SETTINGS_TESTED_SPLIIT_VALUE)
+    }
+}
+
+@Composable
+private fun ValueRow(label: String, value: String, testTag: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest, CardShape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape)
             .padding(horizontal = 16.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text("Version", style = MaterialTheme.typography.bodyLarge)
+        Text(label, style = MaterialTheme.typography.bodyLarge)
         Text(
-            text = "$name ($code)",
+            text = value,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.testTag(TestTags.SETTINGS_VERSION_VALUE),
+            modifier = Modifier.testTag(testTag),
         )
+    }
+}
+
+@Composable
+private fun LibrariesCard(onOpen: (String) -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .outlinedCard(),
+    ) {
+        openSourceLibraries.forEach { library ->
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onOpen(library.url) }
+                    .testTag(TestTags.settingsLibraryLink(library.name))
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+            ) {
+                Text(library.name, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+                Text(
+                    library.author,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            CardDivider()
+        }
+        LinkRow("Apache License 2.0", { onOpen(APACHE_LICENSE_URL) }, TestTags.SETTINGS_LICENSE_LINK)
     }
 }
 

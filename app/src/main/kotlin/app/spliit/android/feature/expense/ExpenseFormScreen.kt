@@ -281,7 +281,11 @@ internal fun ExpenseFormBody(
             testTag = TestTags.EXPENSE_FORM_REIMBURSEMENT_TOGGLE,
         )
         Spacer(Modifier.height(8.dp))
-        RecurrenceRow(rule = draft.recurrenceRule, onSelect = viewModel::setRecurrenceRule)
+        RecurrenceRow(
+            rule = draft.recurrenceRule,
+            offersYearly = state.offersYearly,
+            onSelect = viewModel::setRecurrenceRule,
+        )
 
         Spacer(Modifier.height(16.dp))
         OutlinedTextField(
