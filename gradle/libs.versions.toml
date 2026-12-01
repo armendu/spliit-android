@@ -7,7 +7,7 @@
 [versions]
 # Toolchain. See CLAUDE.md for what constrains what: AGP 9.5 wants Gradle >= 9.6 and JDK >= 17,
 # and caps compileSdk at API 37.
-agp = "9.5.2"
+agp = "9.5.3"
 kotlin = "2.4.21"
 
 # Android platform. minSdk 26 is what gives us java.time without desugaring, which is the
